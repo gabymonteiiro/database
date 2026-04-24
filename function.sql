@@ -1,5 +1,6 @@
 use nutrimente;
 
+-- ver o valor da consulta de um profissional por id
 DELIMITER $$
 CREATE FUNCTION fn_valor_consulta(p_prof_id INT)
 RETURNS DECIMAL(10,2)
@@ -15,4 +16,4 @@ BEGIN
 END $$
 DELIMITER ;
 
-select fn_valor_consulta(205);
+select fn_valor_consulta(204);

@@ -19,5 +19,19 @@ JOIN paciente ON consulta.paciente_id = paciente.id
 JOIN usuario ON paciente.usuario_id = usuario.id
 WHERE usuario.nome = 'Fernanda Lima';
 
+-- quantas consultas cada cliente ja fez
+SELECT u.nome AS paciente, COUNT(c.id) AS total_consultas
+FROM consulta c
+JOIN paciente pa ON c.paciente_id = pa.id
+JOIN usuario u ON pa.usuario_id = u.id
+GROUP BY u.nome
+ORDER BY total_consultas DESC;
 
+
+-- clientes que nunca fizeram consulta
+SELECT u.nome AS paciente
+FROM paciente pa
+JOIN usuario u ON pa.usuario_id = u.id
+LEFT JOIN consulta c ON c.paciente_id = pa.id
+WHERE c.id IS NULL
 
